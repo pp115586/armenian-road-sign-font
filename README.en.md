@@ -26,7 +26,9 @@ Distances and directions are illustrative.
 
 ## About the project
 
-An open reconstruction based on Armenian lettering drawings in GOST 10807-78. Includes 77 Armenian letter positions, six punctuation marks and the dram sign, plus Latin and Cyrillic.
+An open reconstruction based on Armenian lettering drawings in GOST 10807-78. Includes 77 Armenian letter positions, eight punctuation marks and the dram sign, plus Latin and Cyrillic.
+
+**0.510 Beta** — added `․` (U+2024) and `՚` (U+055A) as aliases of the existing Latin dot and apostrophe. The Armenian full stop `։` (U+0589) is unchanged.
 
 Install either TTF or OTF and select **Armenian Road Sign Font** in your application.
 
