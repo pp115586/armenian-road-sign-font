@@ -4,13 +4,17 @@
 
 ## ARSF on city streets and highways
 
-The first three mockups use AI-generated backgrounds with lettering set in ARSF.
+The first four mockups use AI-generated backgrounds with lettering set in ARSF.
 
 ![Road to Gyumri](docs/highway.jpg)
 
 ![Abovyan Street](docs/street.jpg)
 
 ![Yeritasardakan bus stop](docs/stop.jpg)
+
+![Yerevan street and tourist wayfinding](docs/Yerevan-wayfinding.jpg)
+
+Directions are illustrative.
 
 ### Yerevan tourist sign
 
