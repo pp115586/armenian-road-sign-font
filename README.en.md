@@ -39,3 +39,18 @@ Beta release. Conformity with the standard has not been officially verified.
 - Project initiator and author of the Armenian reconstruction — [pp115586](https://github.com/pp115586)
 - Original digitization — Alexander Sapozhnikov · [Russian Road Sign](https://github.com/shoorick/russian-road-sign-font)
 - [CC BY-SA 3.0](LICENSE)
+
+## Source drawings and reconstruction
+
+The Armenian lettering was reconstructed from the Armenian alphabet drawings in GOST 10807-78 (printed pages 105–110). The comparisons below use actual scan excerpts. Teal contours show ARSF 0.510 Beta at approximately the same scale; the adjacent glyph is the digital result. The alignment is approximate, not an official compliance assessment.
+
+![Uppercase letters: GOST scan and ARSF contours](docs/GOST-comparison-uppercase.png)
+
+![Lowercase letters: GOST scan and ARSF contours](docs/GOST-comparison-lowercase.png)
+
+### Armenian punctuation — archival specimen
+
+The following specimen shows version 0.400, before the punctuation additions in 0.510.
+
+![Armenian punctuation and dram symbol, version 0.400](docs/ARSF-0400-punctuation.png)
+
