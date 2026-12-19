@@ -46,7 +46,7 @@ for row in open('signs.txt',encoding='utf8'):
  widths[c]=float(advance)*5
  paths[c]=(widths[c],float(w),d)
  letters+=c
-assert len(letters)==84
+assert len(letters)==83
 for c,(a,w,d) in paths.items():
  n='uni%04X'%ord(c);adv=round(widths[c]*15);x=round((adv-w*75)/2)
  pen=T2CharStringPen(adv-t.Private.nominalWidthX,None)
@@ -61,9 +61,9 @@ for c,(a,w,d) in paths.items():
  open('../svg/'+n+'.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -300 {adv} 2400"><path transform="translate({x} 0) scale(75)" d="{d}"/></svg>')
 f.setGlyphOrder(order);t.charset=order;f['maxp'].numGlyphs=len(order)
 # Armenian keyboard punctuation: reuse the existing Latin contours and metrics.
-# U+0589 remains the independently drawn Armenian full stop in signs.txt.
+# Preserve the distinct Unicode code points, with identical outlines and metrics.
 from fontTools.pens.svgPathPen import SVGPathPen
-aliases = {'․': '.', '՚': "'"}
+aliases = {'․': '.', '։': ':', '՚': "'"}
 for c, source in aliases.items():
  n=f.getBestCmap()[ord(source)]
  for table in f['cmap'].tables:
@@ -77,15 +77,15 @@ for c, source in aliases.items():
 family='Armenian Road Sign Font'
 t.FamilyName=t.FullName=family;f['CFF '].cff.fontNames=['ArmenianRoadSignFont-Regular']
 for r in f['name'].names:
- v={1:family,2:'Regular',3:family+' 0.510',4:family,5:'Version 0.510',6:'ArmenianRoadSignFont-Regular'}.get(r.nameID)
+ v={1:family,2:'Regular',3:family+' 0.520',4:family,5:'Version 0.520',6:'ArmenianRoadSignFont-Regular'}.get(r.nameID)
  if v:r.string=v.encode(r.getEncoding())
 f['name'].setName('https://creativecommons.org/licenses/by-sa/3.0/',14,3,1,1033)
 credit='Armenian reconstruction and project initiator: pp115586. Russian Road Sign digitization: Alexander Sapozhnikov.'
 t.Notice=credit+' CC BY-SA 3.0. https://github.com/shoorick/russian-road-sign-font'
-t.version='0.510'
-for key,value in {0:t.Notice,9:credit,10:'ARSF 0.510 Beta. Adapted from Russian Road Sign. Armenian letters rebuilt and extended, metrics rescaled. Armenian dot and apostrophe Unicode aliases added.',12:'https://github.com/pp115586',13:'Creative Commons Attribution-ShareAlike 3.0 Unported',14:'https://creativecommons.org/licenses/by-sa/3.0/'}.items():
+t.version='0.520'
+for key,value in {0:t.Notice,9:credit,10:'ARSF 0.520 Beta. Adapted from Russian Road Sign. Armenian letters rebuilt and extended, metrics rescaled. Armenian dot, full stop and apostrophe match Latin punctuation.',12:'https://github.com/pp115586',13:'Creative Commons Attribution-ShareAlike 3.0 Unported',14:'https://creativecommons.org/licenses/by-sa/3.0/'}.items():
  for platform,enc,lang in [(3,1,1033),(1,0,0)]:f['name'].setName(value,key,platform,enc,lang)
-f['head'].fontRevision=0.51
+f['head'].fontRevision=0.52
 f['OS/2'].recalcUnicodeRanges(f)
 for c in letters:
  n=f.getBestCmap()[ord(c)];bp=BoundsPen(None);cs[n].draw(bp);f["hmtx"][n]=(f["hmtx"][n][0],round(bp.bounds[0]))
@@ -115,6 +115,12 @@ for ext in ('otf','ttf'):
  gs=f.getGlyphSet()
  for c,source in aliases.items():
   assert cm[ord(c)]==cm[ord(source)], (ext,c)
+  for table in f['cmap'].tables:
+   if table.isUnicode() and table.format in (4,12):
+    assert table.cmap[ord(c)]==table.cmap[ord(source)], (ext,c,table.format)
+  ft=ImageFont.truetype(file,200)
+  assert ft.getmask(c).size==ft.getmask(source).size and bytes(ft.getmask(c))==bytes(ft.getmask(source)), (ext,c)
+  assert ft.getlength(c)==ft.getlength(source), (ext,c)
  for c in ".:'։":
   assert ord(c) in cm, (ext,c)
  for c in letters:
