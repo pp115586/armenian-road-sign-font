@@ -16,6 +16,12 @@ The first four mockups use AI-generated backgrounds with lettering set in ARSF.
 
 Directions are illustrative.
 
+### Armenian direction signs
+
+Sign layouts rendered directly using ARSF 0.520 Beta. Route numbers and arrows are illustrative.
+
+![Armenian direction signs in ARSF 0.520 Beta](docs/ARSF-Armenian-Direction-Signs.png)
+
 ### Yerevan tourist sign
 
 Distances and directions are illustrative.
