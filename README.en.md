@@ -2,6 +2,12 @@
 
 [Հայերեն](README.md) · [English](README.en.md) · [Русский](README.ru.md)
 
+## Armenian direction signs
+
+Sign layouts rendered directly using ARSF 0.520 Beta. Route numbers and arrows are illustrative.
+
+![Armenian direction signs in ARSF 0.520 Beta](docs/ARSF-Armenian-Direction-Signs.png)
+
 ## ARSF on city streets and highways
 
 The first four mockups use AI-generated backgrounds with lettering set in ARSF.
@@ -15,12 +21,6 @@ The first four mockups use AI-generated backgrounds with lettering set in ARSF.
 ![Yerevan street and tourist wayfinding](docs/Yerevan-wayfinding.jpg)
 
 Directions are illustrative.
-
-### Armenian direction signs
-
-Sign layouts rendered directly using ARSF 0.520 Beta. Route numbers and arrows are illustrative.
-
-![Armenian direction signs in ARSF 0.520 Beta](docs/ARSF-Armenian-Direction-Signs.png)
 
 ### Yerevan tourist sign
 
